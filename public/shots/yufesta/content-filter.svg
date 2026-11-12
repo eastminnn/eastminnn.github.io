@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520" width="1400" height="520" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #d1d5db; stroke-width: 2; }
+      .local { fill: #eef2ff; stroke: #6366f1; stroke-width: 2; }
+      .llm { fill: #fff7ed; stroke: #f97316; stroke-width: 2; }
+      .block { fill: #fef2f2; stroke: #ef4444; stroke-width: 2; }
+      .allow { fill: #f0fdf4; stroke: #22c55e; stroke-width: 2; }
+      .skip { fill: #f9fafb; stroke: #9ca3af; stroke-width: 2; stroke-dasharray: 6 5; }
+      .title { font-size: 22px; font-weight: 700; fill: #111827; }
+      .sub { font-size: 16px; fill: #6b7280; }
+      .label { font-size: 15px; fill: #4b5563; }
+      .line { stroke: #6b7280; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #9ca3af; stroke-width: 2; fill: none; stroke-dasharray: 6 5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1400" height="520" fill="#ffffff"/>
+
+  <rect x="30" y="150" width="170" height="90" rx="12" class="box"/>
+  <text x="115" y="190" text-anchor="middle" class="title">글 작성</text>
+  <text x="115" y="214" text-anchor="middle" class="sub">응원 · 분실물 · 댓글</text>
+
+  <rect x="260" y="150" width="230" height="90" rx="12" class="local"/>
+  <text x="375" y="190" text-anchor="middle" class="title">① 정규식</text>
+  <text x="375" y="214" text-anchor="middle" class="sub">연락처 · URL · SNS 계정</text>
+
+  <rect x="550" y="150" width="250" height="90" rx="12" class="local"/>
+  <text x="675" y="190" text-anchor="middle" class="title">② 정규화 + 한국어 규칙</text>
+  <text x="675" y="214" text-anchor="middle" class="sub">공백 · 특수문자 · 초성 우회</text>
+
+  <rect x="860" y="150" width="240" height="90" rx="12" class="llm"/>
+  <text x="980" y="190" text-anchor="middle" class="title">③ 소형 LLM</text>
+  <text x="980" y="214" text-anchor="middle" class="sub">문맥 분류 · 타임아웃 2초</text>
+
+  <rect x="1170" y="40" width="200" height="80" rx="12" class="block"/>
+  <text x="1270" y="76" text-anchor="middle" class="title">BLOCK</text>
+  <text x="1270" y="100" text-anchor="middle" class="sub">저장 거절</text>
+
+  <rect x="1170" y="155" width="200" height="80" rx="12" class="allow"/>
+  <text x="1270" y="191" text-anchor="middle" class="title">ALLOW</text>
+  <text x="1270" y="215" text-anchor="middle" class="sub">저장</text>
+
+  <rect x="1170" y="270" width="200" height="80" rx="12" class="skip"/>
+  <text x="1270" y="306" text-anchor="middle" class="title">SKIPPED</text>
+  <text x="1270" y="330" text-anchor="middle" class="sub">저장 후 운영자 검토</text>
+
+  <path d="M200 195H256" class="line"/>
+  <path d="M490 195H546" class="line"/>
+  <text x="518" y="185" text-anchor="middle" class="label">통과</text>
+  <path d="M800 195H856" class="line"/>
+  <text x="828" y="185" text-anchor="middle" class="label">통과</text>
+  <path d="M1100 180C1130 150 1140 85 1166 82" class="line"/>
+  <path d="M1100 195H1166" class="line"/>
+  <path d="M1100 215C1130 240 1140 305 1166 308" class="dash"/>
+  <text x="1145" y="300" text-anchor="end" class="label">API 장애</text>
+
+
+  <rect x="260" y="400" width="540" height="80" rx="12" class="block"/>
+  <text x="530" y="436" text-anchor="middle" class="title">명확한 위반은 외부 API 호출 없이 바로 거절</text>
+  <text x="530" y="460" text-anchor="middle" class="sub">① ② 단계는 서버 안에서 끝나 외부 호출 비용이 들지 않습니다</text>
+  <path d="M375 240V396" class="line"/>
+  <text x="387" y="330" class="label">위반</text>
+  <path d="M675 240V396" class="line"/>
+  <text x="687" y="330" class="label">위반</text>
+</svg>

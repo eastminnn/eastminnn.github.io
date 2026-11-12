@@ -1,6 +1,7 @@
 "use client";
 
 import { Command } from "cmdk";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { profile, projects, writing } from "@/content";
 import { sections } from "./sections";
@@ -12,6 +13,7 @@ const itemClass =
 export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const router = useRouter();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -78,7 +80,7 @@ export function CommandPalette() {
                 onSelect={() =>
                   p.detail
                     ? run(() => {
-                        window.location.hash = `p-${p.slug}`;
+                        router.push(`/projects/${p.slug}`);
                       })
                     : p.href
                       ? visit(p.href)

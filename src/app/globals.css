@@ -317,25 +317,6 @@ em {
   }
 }
 
-@keyframes sheet-in {
-  from {
-    transform: translateY(24px);
-    opacity: 0;
-  }
-}
-.sheet-backdrop {
-  animation: fade 0.2s ease;
-}
-.sheet-panel {
-  animation: sheet-in 0.35s cubic-bezier(0.23, 1, 0.32, 1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .sheet-backdrop,
-  .sheet-panel {
-    animation: none;
-  }
-}
-
 .theme-sun {
   display: none;
 }

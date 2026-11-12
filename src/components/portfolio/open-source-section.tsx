@@ -65,7 +65,7 @@ export function OpenSourceSection() {
                 {item.prTitle}
               </p>
 
-              <p className="mt-3 text-[14.5px] leading-relaxed">
+              <p className="mt-3 text-[14.5px] leading-relaxed whitespace-pre-line">
                 {item.description}
               </p>
 

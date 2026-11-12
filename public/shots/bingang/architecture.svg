@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 640" width="1400" height="640" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #d1d5db; stroke-width: 2; }
+      .core { fill: #eef2ff; stroke: #6366f1; stroke-width: 2; }
+      .ext { fill: #f9fafb; stroke: #9ca3af; stroke-width: 2; stroke-dasharray: 6 5; }
+      .watch { fill: #f0fdf4; stroke: #22c55e; stroke-width: 2; }
+      .title { font-size: 22px; font-weight: 700; fill: #111827; }
+      .sub { font-size: 16px; fill: #6b7280; }
+      .label { font-size: 15px; fill: #4b5563; }
+      .line { stroke: #6b7280; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .back { stroke: #6b7280; stroke-width: 2; fill: none; marker-start: url(#arrow); }
+      .dash { stroke: #9ca3af; stroke-width: 2; fill: none; stroke-dasharray: 6 5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1400" height="640" fill="#ffffff"/>
+
+  <!-- 서버 경계 -->
+  <rect x="300" y="40" width="800" height="560" rx="18" fill="#fafafa" stroke="#9ca3af" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="324" y="76" class="sub">Oracle Cloud A1 (arm64) · Docker Compose</text>
+
+  <!-- 사용자 -->
+  <rect x="40" y="130" width="200" height="80" rx="12" class="box"/>
+  <text x="140" y="168" text-anchor="middle" class="title">사용자</text>
+  <text x="140" y="192" text-anchor="middle" class="sub">모바일 브라우저</text>
+
+  <!-- Caddy -->
+  <rect x="340" y="130" width="200" height="80" rx="12" class="box"/>
+  <text x="440" y="168" text-anchor="middle" class="title">Caddy</text>
+  <text x="440" y="192" text-anchor="middle" class="sub">HTTPS · 라우팅</text>
+
+  <!-- 정적 화면 -->
+  <rect x="340" y="270" width="200" height="70" rx="12" class="box"/>
+  <text x="440" y="312" text-anchor="middle" class="title">정적 화면</text>
+
+  <!-- API -->
+  <rect x="620" y="130" width="220" height="80" rx="12" class="core"/>
+  <text x="730" y="168" text-anchor="middle" class="title">Spring Boot API</text>
+  <text x="730" y="192" text-anchor="middle" class="sub">빈 강의실 판정</text>
+
+  <!-- DB -->
+  <rect x="900" y="130" width="170" height="80" rx="12" class="box"/>
+  <text x="985" y="168" text-anchor="middle" class="title">PostgreSQL</text>
+  <text x="985" y="192" text-anchor="middle" class="sub">시간표 · 학사 일정</text>
+
+  <!-- 수집기 -->
+  <rect x="620" y="270" width="220" height="80" rx="12" class="core"/>
+  <text x="730" y="306" text-anchor="middle" class="title">수집기</text>
+  <text x="730" y="330" text-anchor="middle" class="sub">시간표 주 1회 · 학사 일정 매일</text>
+
+  <!-- 모니터링 -->
+  <rect x="620" y="440" width="450" height="110" rx="12" class="watch"/>
+  <text x="845" y="482" text-anchor="middle" class="title">Prometheus · Loki · Grafana</text>
+  <text x="845" y="510" text-anchor="middle" class="sub">지표 · 로그 · 알림 규칙</text>
+
+  <!-- 외부 시스템 -->
+  <rect x="1150" y="230" width="220" height="70" rx="12" class="ext"/>
+  <text x="1260" y="262" text-anchor="middle" class="title">학생종합정보시스템</text>
+  <text x="1260" y="286" text-anchor="middle" class="sub">빈강의실조회</text>
+
+  <rect x="1150" y="320" width="220" height="70" rx="12" class="ext"/>
+  <text x="1260" y="352" text-anchor="middle" class="title">학교 홈페이지</text>
+  <text x="1260" y="376" text-anchor="middle" class="sub">학사 일정</text>
+
+  <rect x="1150" y="460" width="220" height="70" rx="12" class="ext"/>
+  <text x="1260" y="502" text-anchor="middle" class="title">Discord 알림</text>
+
+  <!-- 요청 흐름 -->
+  <path d="M240 170H336" class="line"/>
+  <text x="268" y="160" text-anchor="middle" class="label">HTTPS</text>
+  <path d="M540 170H616" class="line"/>
+  <text x="578" y="160" text-anchor="middle" class="label">/api</text>
+  <path d="M440 210V266" class="line"/>
+  <text x="452" y="244" class="label">/</text>
+  <path d="M840 170H896" class="line"/>
+
+  <!-- 수집 흐름 -->
+  <path d="M840 300H1146" class="dash"/>
+  <text x="993" y="290" text-anchor="middle" class="label">1초에 1건</text>
+  <path d="M840 330C900 330 1000 355 1146 355" class="dash"/>
+  <path d="M900 210C880 240 860 270 842 292" class="back"/>
+  <text x="890" y="262" class="label">저장</text>
+
+  <!-- 감시 흐름 -->
+  <path d="M730 350V436" class="line"/>
+  <text x="742" y="400" class="label">지표 · 로그</text>
+  <path d="M1070 495H1146" class="line"/>
+
+</svg>

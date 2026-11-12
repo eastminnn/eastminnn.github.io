@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Carousel } from "@/components/carousel";
 import { projects } from "@/content";
 import { Arrow, PortfolioSection } from "./shared";
@@ -42,14 +43,14 @@ export function ProjectsSection() {
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
                 <h3 className="text-lg leading-snug font-semibold text-fg">
                   {project.detail ? (
-                    <a
-                      href={`#p-${project.slug}`}
+                    <Link
+                      href={`/projects/${project.slug}`}
                       aria-label={`${project.title} 자세히 보기`}
                     >
                       <span className="absolute inset-0 z-10" />
                       {project.title}
                       <Arrow />
-                    </a>
+                    </Link>
                   ) : project.href ? (
                     <a
                       href={project.href}
