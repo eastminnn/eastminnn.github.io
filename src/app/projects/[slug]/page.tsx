@@ -35,7 +35,7 @@ export default async function ProjectPage({
   if (!project?.detail) notFound();
 
   return (
-    <main className="mx-auto max-w-3xl px-6 pt-10 pb-24 sm:px-10 sm:pt-16">
+    <main className="mx-auto max-w-3xl px-6 lg:max-w-5xl pt-10 pb-24 sm:px-10 sm:pt-16">
       <Link
         href="/#projects"
         className="mb-8 inline-flex items-center gap-1.5 text-[14px] font-medium text-faint transition-colors hover:text-fg"
