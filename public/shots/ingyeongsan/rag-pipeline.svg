@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 380" width="1400" height="380" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #d1d5db; stroke-width: 2; }
+      .core { fill: #eef2ff; stroke: #6366f1; stroke-width: 2; }
+      .gen { fill: #f0fdf4; stroke: #22c55e; stroke-width: 2; }
+      .title { font-size: 25px; font-weight: 700; fill: #111827; }
+      .sub { font-size: 18px; fill: #6b7280; }
+      .group { font-size: 19px; font-weight: 600; fill: #4b5563; }
+      .line { stroke: #6b7280; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1400" height="380" fill="#ffffff"/>
+
+  <!-- 그룹 -->
+  <rect x="205" y="30" width="640" height="320" rx="18" fill="#fafafa" stroke="#9ca3af" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="229" y="62" class="group">검색 (Retrieval)</text>
+  <rect x="865" y="30" width="515" height="320" rx="18" fill="#fafafa" stroke="#9ca3af" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="889" y="62" class="group">리랭크와 생성 (LLM)</text>
+
+  <!-- 질문 -->
+  <rect x="25" y="150" width="150" height="80" rx="12" class="box"/>
+  <text x="100" y="187" text-anchor="middle" class="title">질문</text>
+  <text x="100" y="214" text-anchor="middle" class="sub">"데이트 코스"</text>
+
+  <!-- 조건 추출 -->
+  <rect x="225" y="150" width="160" height="80" rx="12" class="box"/>
+  <text x="305" y="187" text-anchor="middle" class="title">조건 추출</text>
+  <text x="305" y="214" text-anchor="middle" class="sub">가격·인원 필터</text>
+
+  <!-- 벡터 / 키워드 -->
+  <rect x="425" y="85" width="190" height="80" rx="12" class="core"/>
+  <text x="520" y="122" text-anchor="middle" class="title">벡터 검색</text>
+  <text x="520" y="149" text-anchor="middle" class="sub">pgvector</text>
+  <rect x="425" y="225" width="190" height="80" rx="12" class="core"/>
+  <text x="520" y="262" text-anchor="middle" class="title">키워드 검색</text>
+  <text x="520" y="289" text-anchor="middle" class="sub">Lucene + Nori</text>
+
+  <!-- RRF -->
+  <rect x="655" y="150" width="170" height="80" rx="12" class="core"/>
+  <text x="740" y="187" text-anchor="middle" class="title">RRF 결합</text>
+  <text x="740" y="214" text-anchor="middle" class="sub">후보 20개</text>
+
+  <!-- 리랭크 -->
+  <rect x="885" y="150" width="200" height="80" rx="12" class="gen"/>
+  <text x="985" y="187" text-anchor="middle" class="title">리랭크</text>
+  <text x="985" y="214" text-anchor="middle" class="sub">관련 없으면 제외</text>
+
+  <!-- 추천 이유 -->
+  <rect x="1125" y="150" width="235" height="80" rx="12" class="gen"/>
+  <text x="1242" y="187" text-anchor="middle" class="title">추천 이유 생성</text>
+  <text x="1242" y="214" text-anchor="middle" class="sub">체험 정보만 근거로</text>
+
+  <!-- 화살표 -->
+  <path d="M175 190 H223" class="line"/>
+  <path d="M385 190 H400 V125 H423" class="line"/>
+  <path d="M385 190 H400 V265 H423" class="line"/>
+  <path d="M615 125 H635 V180 H653" class="line"/>
+  <path d="M615 265 H635 V200 H653" class="line"/>
+  <path d="M825 190 H883" class="line"/>
+  <path d="M1085 190 H1123" class="line"/>
+
+  <!-- 실패 시 -->
+  <text x="1122" y="290" text-anchor="middle" class="sub">LLM이 실패하면 검색 순서대로, 이유 없이 응답</text>
+</svg>
