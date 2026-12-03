@@ -14,7 +14,7 @@ export function Sidebar({
   contributions: Contributions | null;
 }) {
   return (
-    <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24">
+    <header className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:overflow-y-auto lg:py-24 lg:[scrollbar-width:none] short:py-12">
       <div className="lg:w-fit">
         <h1
           className="rise text-4xl font-bold tracking-tight text-fg sm:text-5xl"
@@ -37,11 +37,11 @@ export function Sidebar({
         <CommandPalette />
         <Nav />
         {contributions && (
-          <div className="rise mt-28" style={{ "--i": 4 } as CSSProperties}>
-            <ContributionGraph
-              data={contributions}
-              username={profile.github}
-            />
+          <div
+            className="rise mt-28 short:mt-10"
+            style={{ "--i": 4 } as CSSProperties}
+          >
+            <ContributionGraph data={contributions} username={profile.github} />
           </div>
         )}
       </div>
@@ -60,9 +60,7 @@ export function Sidebar({
                 href={social.href}
                 target={isEmail ? undefined : "_blank"}
                 rel={isEmail ? undefined : "noreferrer noopener"}
-                aria-label={
-                  isEmail ? social.label : `${social.label} (새 창)`
-                }
+                aria-label={isEmail ? social.label : `${social.label} (새 창)`}
                 title={social.label}
                 className="block text-dim transition-colors hover:text-fg"
               >

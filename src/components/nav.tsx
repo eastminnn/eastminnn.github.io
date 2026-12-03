@@ -31,7 +31,7 @@ export function Nav() {
 
   return (
     <nav aria-label="섹션 메뉴" className="hidden lg:block">
-      <ul className="mt-14 w-max">
+      <ul className="mt-14 w-max short:mt-8">
         {sections.map(({ id, label }) => {
           const on = active === id;
           return (
@@ -39,7 +39,7 @@ export function Nav() {
               <a
                 href={`#${id}`}
                 aria-current={on ? "true" : undefined}
-                className="group flex items-center py-2.5"
+                className="group flex items-center py-2.5 short:py-1.5"
               >
                 <span
                   className={`mr-4 h-px transition-all duration-300 ${

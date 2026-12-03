@@ -2,6 +2,8 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* 데스크톱인데 화면 높이가 낮을 때 (노트북 + 작업 표시줄 등) */
+@custom-variant short (@media (min-width: 64rem) and (max-height: 860px));
 @custom-variant touch {
   @media (hover: none) {
     @slot;
