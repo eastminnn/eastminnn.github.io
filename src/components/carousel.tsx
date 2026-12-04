@@ -77,6 +77,7 @@ export function Carousel({
 
       {slides.length > 1 && (
         <div className="mt-6 flex items-center justify-center gap-2">
+          <ArrowButton dir="prev" inline onClick={() => go(index - 1)} />
           {slides.map((_, i) => (
             <button
               key={i}
@@ -89,28 +90,33 @@ export function Carousel({
               }`}
             />
           ))}
+          <ArrowButton dir="next" inline onClick={() => go(index + 1)} />
         </div>
       )}
     </div>
   );
 }
 
+// 넓은 화면에서는 카드 양옆에 띄우고, 좁은 화면에서는 카드 글자를 가리지 않게 점 표시 양옆에 둔다
 function ArrowButton({
   dir,
+  inline = false,
   onClick,
 }: {
   dir: "prev" | "next";
+  inline?: boolean;
   onClick: () => void;
 }) {
   const prev = dir === "prev";
+  const position = inline
+    ? `grid size-8 xl:hidden ${prev ? "mr-2" : "ml-2"}`
+    : `absolute top-1/2 z-30 hidden size-10 -translate-y-1/2 xl:grid ${prev ? "-left-14" : "-right-14"}`;
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={prev ? "이전 프로젝트" : "다음 프로젝트"}
-      className={`absolute top-1/2 z-30 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-bg/80 text-dim backdrop-blur transition hover:border-faint hover:text-fg ${
-        prev ? "left-2 xl:-left-14" : "right-2 xl:-right-14"
-      }`}
+      className={`place-items-center rounded-full border border-line bg-bg/80 text-dim backdrop-blur transition hover:border-faint hover:text-fg ${position}`}
     >
       <svg
         viewBox="0 0 24 24"
