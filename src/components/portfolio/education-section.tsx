@@ -65,9 +65,7 @@ export function EducationSection() {
                     </span>
                   </p>
                   <p className="mt-1.5 text-[15px] leading-[1.75]">
-                    <span className="font-semibold text-fg">
-                      {award.prize}
-                    </span>
+                    <span className="font-semibold text-fg">{award.prize}</span>
                     {award.description && <> - {award.description}</>}
                   </p>
                 </div>
@@ -79,9 +77,7 @@ export function EducationSection() {
 
       {certifications.length > 0 && (
         <section
-          className={
-            education.length + awards.length > 0 ? "mt-16" : undefined
-          }
+          className={education.length + awards.length > 0 ? "mt-16" : undefined}
         >
           <h3 className="mb-6 text-[17px] font-bold text-fg">자격증</h3>
           <ol className={compactListClass}>

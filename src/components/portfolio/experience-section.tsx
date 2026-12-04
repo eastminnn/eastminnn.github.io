@@ -22,11 +22,7 @@ export function ExperienceSection() {
               <h3 className="flex items-center leading-snug font-semibold text-fg">
                 <Logo src={item.logo} />
                 {item.href ? (
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >
+                  <a href={item.href} target="_blank" rel="noreferrer noopener">
                     <span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded-xl lg:-inset-x-6 lg:block" />
                     {item.company}{" "}
                     <span className="ml-1 font-normal text-dim">

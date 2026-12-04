@@ -8,6 +8,7 @@ import type {
   Troubleshooting,
 } from "@/content";
 import { LiveBadge, Tags } from "./shared";
+import { TocNav, type TocItem } from "./toc-nav";
 
 export function ProjectDetailView({ project }: { project: Project }) {
   if (!project.detail) return null;
@@ -63,15 +64,31 @@ export function ProjectDetailView({ project }: { project: Project }) {
           <Tags tags={project.tags} className="mt-6 gap-2" />
         </header>
 
+        {/* 좁은 화면에는 옆 목차가 없어서, 접어 둔 목차를 둔다 */}
+        <details className="mt-6 rounded-lg border border-line text-[14px] lg:hidden">
+          <summary className="cursor-pointer px-4 py-3 font-medium text-fg">
+            목차
+          </summary>
+          <ol className="space-y-2.5 border-t border-line px-4 py-3">
+            {toc.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} className="block text-dim">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </details>
+
         {detail.highlights && detail.highlights.length > 0 && (
-          <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-y border-line py-5 sm:grid-cols-4 sm:gap-x-0">
             {detail.highlights.map((item) => (
               <div
                 key={item.label}
-                className="rounded-xl border border-line bg-card px-4 py-3"
+                className="sm:border-l sm:border-line sm:px-5 sm:first:border-l-0 sm:first:pl-0"
               >
                 <dt className="text-[12px] text-faint">{item.label}</dt>
-                <dd className="mt-1 text-[17px] font-bold text-fg">
+                <dd className="mt-1 text-[18px] font-semibold tracking-tight text-fg tabular-nums">
                   {item.value}
                 </dd>
               </div>
@@ -114,8 +131,8 @@ export function ProjectDetailView({ project }: { project: Project }) {
             <ol className="space-y-2 text-[15px] leading-[1.7]">
               {detail.flow.steps.map((step, index) => (
                 <li key={step} className="flex gap-3">
-                  <span className="mt-[0.2em] grid size-5 shrink-0 place-items-center rounded-full bg-fg/10 text-[11px] font-semibold text-fg">
-                    {index + 1}
+                  <span className="shrink-0 font-semibold text-faint tabular-nums">
+                    {index + 1}.
                   </span>
                   {step}
                 </li>
@@ -123,10 +140,7 @@ export function ProjectDetailView({ project }: { project: Project }) {
             </ol>
             <ul className="mt-5 space-y-3">
               {detail.flow.reasons.map((reason) => (
-                <li
-                  key={reason.title}
-                  className="rounded-xl border border-line bg-card px-5 py-4"
-                >
+                <li key={reason.title} className="border-t border-line pt-4">
                   <p className="text-[15px] font-semibold text-fg">
                     {reason.title}
                   </p>
@@ -151,12 +165,12 @@ export function ProjectDetailView({ project }: { project: Project }) {
             )}
             {area.decisions && area.decisions.length > 0 && (
               <ul
-                className={`mt-5 grid gap-3 ${area.decisions.length > 1 ? "sm:grid-cols-2" : ""}`}
+                className={`mt-6 grid gap-x-8 gap-y-6 ${area.decisions.length > 1 ? "sm:grid-cols-2" : ""}`}
               >
                 {area.decisions.map((decision) => (
                   <li
                     key={decision.choice}
-                    className="rounded-xl border border-line bg-card px-5 py-4"
+                    className="border-t border-line pt-4"
                   >
                     <p className="text-[15px] font-semibold text-fg">
                       {decision.choice}
@@ -182,12 +196,9 @@ export function ProjectDetailView({ project }: { project: Project }) {
               </ol>
             )}
             {area.notes && area.notes.length > 0 && (
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-6 space-y-4">
                 {area.notes.map((note) => (
-                  <li
-                    key={note.title}
-                    className="rounded-xl border border-line px-5 py-4"
-                  >
+                  <li key={note.title} className="border-l border-line pl-4">
                     <p className="text-[15px] font-semibold text-fg">
                       {note.title}
                     </p>
@@ -205,10 +216,7 @@ export function ProjectDetailView({ project }: { project: Project }) {
           <DetailSection id="design-points" title="설계 포인트">
             <ul className="space-y-3">
               {detail.designPoints.map((point) => (
-                <li
-                  key={point.title}
-                  className="rounded-xl border border-line bg-card px-5 py-4"
-                >
+                <li key={point.title} className="border-t border-line pt-4">
                   <p className="text-[15px] font-semibold text-fg">
                     {point.title}
                   </p>
@@ -232,29 +240,11 @@ export function ProjectDetailView({ project }: { project: Project }) {
         )}
       </article>
       <aside className="hidden lg:block">
-        <nav aria-label="목차" className="sticky top-16">
-          <p className="mb-3 text-[11px] font-bold tracking-widest text-faint uppercase">
-            목차
-          </p>
-          <ol className="space-y-2 border-l border-line">
-            {toc.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  className="-ml-px block border-l border-transparent pl-3 text-[13px] leading-snug text-faint transition-colors hover:border-fg hover:text-fg"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <TocNav items={toc} />
       </aside>
     </div>
   );
 }
-
-type TocItem = { id: string; label: string };
 
 // 페이지에 실제로 그려지는 구역만, 그려지는 순서대로 목차에 넣는다.
 function tocItems(project: Project): TocItem[] {
@@ -337,24 +327,22 @@ const steps = [
 
 function TroubleshootingCard({ item }: { item: Troubleshooting }) {
   return (
-    <li className="rounded-xl border border-line bg-card p-5 sm:p-6">
+    <li className="rounded-lg border border-line p-5 sm:p-6">
       <p className="text-[12px] font-semibold text-faint">트러블슈팅</p>
       <p className="mt-1 text-[16px] leading-snug font-semibold text-fg">
         {item.title}
       </p>
       {item.metric && (
-        <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg bg-surface px-4 py-3">
-          <span className="text-[13px] text-faint">{item.metric.label}</span>
-          <span className="text-xl font-semibold text-faint line-through decoration-1">
+        <p className="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 border-b border-line pb-4 text-[13px] text-faint">
+          {item.metric.label}
+          <span className="text-[17px] font-medium tabular-nums line-through decoration-1">
             {item.metric.before}
           </span>
-          <span aria-hidden className="text-faint">
-            →
-          </span>
-          <span className="text-2xl font-bold text-fg">
+          <span aria-hidden>→</span>
+          <span className="text-[19px] font-semibold tracking-tight text-fg tabular-nums">
             {item.metric.after}
           </span>
-        </div>
+        </p>
       )}
       <dl className="mt-4 space-y-3 text-[14.5px] leading-[1.75]">
         {steps.map(([label, key]) => (
@@ -396,13 +384,15 @@ function FigureGrid({ figures }: { figures: Figure[] }) {
 }
 
 function FigureImage({ figure }: { figure: Figure }) {
+  // 직접 그린 흐름도(SVG)만 다크 모드에서 반전한다. 캡처 이미지는 그대로 둔다.
+  const diagram = figure.src.endsWith(".svg");
   return (
     <figure className="mt-5">
       <a
         href={figure.src}
         target="_blank"
         rel="noreferrer noopener"
-        className="block overflow-hidden rounded-xl border border-line bg-white"
+        className={`block overflow-hidden rounded-lg border border-line ${diagram ? "bg-bg" : "bg-white"}`}
       >
         <Image
           src={figure.src}
@@ -410,7 +400,7 @@ function FigureImage({ figure }: { figure: Figure }) {
           width={figure.width}
           height={figure.height}
           sizes="(min-width: 768px) 720px, 100vw"
-          className="h-auto w-full"
+          className={`h-auto w-full ${diagram ? "diagram" : ""}`}
         />
       </a>
       {figure.caption && (
@@ -425,14 +415,13 @@ function FigureImage({ figure }: { figure: Figure }) {
 function CapacityBlock({ capacity }: { capacity: Capacity }) {
   return (
     <>
-      <dl className="grid gap-3 sm:grid-cols-2">
+      <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
         {capacity.items.map((item) => (
-          <div
-            key={item.label}
-            className="rounded-xl border border-line bg-card px-4 py-3.5"
-          >
+          <div key={item.label} className="border-t border-line pt-3.5">
             <dt className="text-[12px] font-medium text-faint">{item.label}</dt>
-            <dd className="mt-1 text-lg font-bold text-fg">{item.value}</dd>
+            <dd className="mt-1 text-lg font-semibold tracking-tight text-fg tabular-nums">
+              {item.value}
+            </dd>
             {item.note && (
               <dd className="mt-0.5 text-[13px] leading-relaxed">
                 {item.note}
@@ -463,11 +452,14 @@ function DataTableView({ table }: { table: DataTable }) {
   return (
     <div className="mt-5">
       <div className="overflow-x-auto rounded-lg border border-line">
-        <table className="w-full text-left text-[13.5px] whitespace-nowrap">
+        <table className="w-full text-left text-[13.5px]">
           <thead className="bg-surface text-faint">
             <tr>
               {table.columns.map((column) => (
-                <th key={column} className="px-3 py-2 font-medium">
+                <th
+                  key={column}
+                  className="px-3 py-2 font-medium whitespace-nowrap"
+                >
                   {column}
                 </th>
               ))}
@@ -479,7 +471,7 @@ function DataTableView({ table }: { table: DataTable }) {
                 {row.map((cell, index) => (
                   <td
                     key={`${index}-${cell}`}
-                    className={`px-3 py-2 tabular-nums ${index === 0 ? "text-fg/90" : ""}`}
+                    className={`px-3 py-2 align-top tabular-nums ${index === 0 ? "whitespace-nowrap text-fg/90" : "min-w-[7rem]"}`}
                   >
                     {cell}
                   </td>

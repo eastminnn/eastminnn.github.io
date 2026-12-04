@@ -20,6 +20,7 @@
   --surface: #f3f3f3;
   --selection: #0000001a;
   --card: #00000006;
+  --diagram-filter: none;
   --contribution-1: #9be9a8;
   --contribution-2: #40c463;
   --contribution-3: #30a14e;
@@ -37,6 +38,7 @@
     --surface: #232323;
     --selection: #ffffff26;
     --card: #ffffff0a;
+    --diagram-filter: invert(0.9) hue-rotate(180deg);
     --contribution-1: #0e4429;
     --contribution-2: #006d32;
     --contribution-3: #26a641;
@@ -54,6 +56,7 @@
   --surface: #232323;
   --selection: #ffffff26;
   --card: #ffffff0a;
+  --diagram-filter: invert(0.9) hue-rotate(180deg);
   --contribution-1: #0e4429;
   --contribution-2: #006d32;
   --contribution-3: #26a641;
@@ -100,6 +103,11 @@ body {
 
 ::selection {
   background: var(--selection);
+}
+
+/* 흑백 흐름도(SVG)는 다크 모드에서 반전해 배경에 맞춘다. hue-rotate로 빨강·초록은 유지한다 */
+.diagram {
+  filter: var(--diagram-filter);
 }
 
 em {
@@ -254,19 +262,17 @@ em {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(8px);
-    filter: blur(2px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 
 .rise {
-  animation: rise 0.7s cubic-bezier(0.23, 1, 0.32, 1) both;
-  animation-delay: calc(var(--i, 0) * 80ms);
+  animation: rise 0.4s ease-out both;
+  animation-delay: calc(var(--i, 0) * 50ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
