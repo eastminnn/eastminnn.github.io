@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { moreProjects, profile, projects } from "@/content";
 
@@ -33,39 +34,63 @@ export default function AllProjectsPage() {
 
       <ul className="mt-8 border-t border-line">
         {moreProjects.map((project) => (
-          <li key={project.title} className="border-b border-line py-6">
-            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-              <h2 className="text-[17px] font-semibold text-fg">
-                {project.link ? (
-                  <a
-                    href={project.link.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    aria-label={`${project.title} ${project.link.label} (새 창)`}
-                    className="group"
-                  >
-                    {project.title}
-                    <span
-                      aria-hidden
-                      className="ml-1 inline-block text-[0.85em] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          <li
+            key={project.title}
+            className="group relative flex flex-col gap-4 border-b border-line py-6 sm:flex-row sm:gap-6"
+          >
+            {project.image && (
+              <div
+                className={`w-full shrink-0 self-start overflow-hidden rounded-md border border-line transition-colors group-hover:border-faint/60 sm:w-44 ${
+                  project.image.endsWith(".svg") ? "bg-bg" : "bg-white"
+                }`}
+              >
+                <Image
+                  src={project.image}
+                  alt=""
+                  width={640}
+                  height={400}
+                  sizes="(min-width: 640px) 176px, 100vw"
+                  className={`h-auto w-full ${
+                    project.image.endsWith(".svg") ? "diagram" : ""
+                  }`}
+                />
+              </div>
+            )}
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                <h2 className="text-[17px] font-semibold text-fg">
+                  {project.link ? (
+                    <a
+                      href={project.link.href}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      aria-label={`${project.title} ${project.link.label} (새 창)`}
                     >
-                      ↗
-                    </span>
-                  </a>
-                ) : (
-                  project.title
-                )}
-              </h2>
-              <p className="text-[13px] text-faint">
-                {[project.period, project.meta].filter(Boolean).join(" · ")}
+                      {/* 줄 어디를 눌러도 열리게 한다 */}
+                      <span className="absolute inset-0" />
+                      {project.title}
+                      <span
+                        aria-hidden
+                        className="ml-1 inline-block text-[0.85em] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      >
+                        ↗
+                      </span>
+                    </a>
+                  ) : (
+                    project.title
+                  )}
+                </h2>
+                <p className="text-[13px] text-faint">
+                  {[project.period, project.meta].filter(Boolean).join(" · ")}
+                </p>
+              </div>
+              <p className="mt-2 text-[15px] leading-[1.8]">
+                {project.description}
+              </p>
+              <p className="mt-2 text-[13px] text-faint">
+                {project.tags.join(" · ")}
               </p>
             </div>
-            <p className="mt-2 text-[15px] leading-[1.8]">
-              {project.description}
-            </p>
-            <p className="mt-2 text-[13px] text-faint">
-              {project.tags.join(" · ")}
-            </p>
           </li>
         ))}
       </ul>

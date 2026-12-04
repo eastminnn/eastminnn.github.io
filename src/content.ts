@@ -100,6 +100,8 @@ export type MoreProject = {
   description: string;
   tags: string[];
   link?: Link;
+  // 작은 대표 이미지. SVG면 직접 그린 흐름도로 보고 다크 모드에서 반전한다.
+  image?: string;
 };
 
 export type Education = {
@@ -205,13 +207,7 @@ export const experience: Experience[] = [
     href: "https://www.instagram.com/likelion_yu/",
     logo: "/logos/likelion.png",
     description:
-      "Spring Boot와 JPA 세션, 과제로 백엔드 기초를 다졌습니다.\n연합 해커톤에서는 공모전 플랫폼 Bridgee의 백엔드를 맡았습니다.\nERD 설계부터 마감 스케줄러, 배포까지 만들고 2차 심사에 올랐습니다.",
-    links: [
-      {
-        label: "Bridgee GitHub",
-        href: "https://github.com/Likelion-YeungNam-Univ/CoCoNut-was",
-      },
-    ],
+      "Spring Boot와 JPA 세션, 과제로 백엔드 기초를 다졌습니다.\n연합 해커톤에 백엔드로 참가했습니다.",
   },
 ];
 
@@ -884,6 +880,7 @@ export const projects: Project[] = [
 export const moreProjects: MoreProject[] = [
   {
     title: "fraud-detection",
+    image: "/projects/more/fraud-detection.svg",
     period: "2026.09",
     meta: "1인",
     description:
@@ -896,6 +893,7 @@ export const moreProjects: MoreProject[] = [
   },
   {
     title: "낙찰",
+    image: "/projects/more/nackchal.jpg",
     period: "2026.10",
     meta: "1인",
     description:
@@ -905,6 +903,7 @@ export const moreProjects: MoreProject[] = [
   },
   {
     title: "땅땅땅",
+    image: "/projects/more/ddangddang.jpg",
     period: "2026.11",
     meta: "4인 팀 · 창업 해커톤 장려상",
     description:
@@ -913,11 +912,25 @@ export const moreProjects: MoreProject[] = [
   },
   {
     title: "공지비서",
+    image: "/projects/more/gongjibiseo.svg",
     period: "2026.10",
     meta: "1인",
     description:
       "학교 게시판 7곳의 공지를 모아 LLM으로 자격 조건을 구조화하고, 학생 프로필과 대조해 해당하는 공지만 골라 주는 AI 에이전트입니다. 숫자와 날짜 비교는 코드가 하고 의미 판단만 모델에 맡겼으며, 신청서(HWPX) 초안까지 만듭니다.",
     tags: ["Python", "FastAPI", "OpenAI", "React"],
+  },
+  {
+    title: "Bridgee",
+    image: "/projects/more/bridgee.jpg",
+    period: "2025.08",
+    meta: "6인 팀 · 백엔드 2인 · 연합 해커톤 2차 심사",
+    description:
+      "경산 소상공인과 학생을 잇는 공모전 플랫폼입니다. 백엔드에서 ERD 설계, 마감 스케줄러, 배포를 맡았습니다.",
+    tags: ["Spring Boot", "JPA", "MySQL"],
+    link: {
+      label: "GitHub",
+      href: "https://github.com/Likelion-YeungNam-Univ/CoCoNut-was",
+    },
   },
 ];
 

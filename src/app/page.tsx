@@ -29,18 +29,6 @@ export default async function Home() {
             <ExperienceSection />
             <WritingSection />
             <EducationSection />
-
-            <footer className="border-t border-line pt-8 pb-8 text-[14px] leading-relaxed lg:pb-0">
-              <p>
-                궁금한 점이 있으면 편하게 연락 주세요.{" "}
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="font-medium text-fg underline decoration-line underline-offset-4 hover:decoration-faint"
-                >
-                  {profile.email}
-                </a>
-              </p>
-            </footer>
           </main>
         </div>
       </div>

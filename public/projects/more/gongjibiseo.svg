@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#6b7280"/></marker>
+    <style>.b{fill:#fff;stroke:#27272a;stroke-width:3}.c{fill:#f4f4f5;stroke:#27272a;stroke-width:3}.t{font-size:40px;font-weight:700;fill:#111827}.s{font-size:22px;fill:#6b7280}.l{stroke:#6b7280;stroke-width:3;fill:none;marker-end:url(#a)}</style>
+  </defs>
+  <rect width="640" height="400" fill="#ffffff"/>
+  <rect x="40" y="50" width="240" height="120" rx="16" class="b"/><text x="160" y="124" text-anchor="middle" class="t">공지 수집</text>
+  <rect x="360" y="50" width="240" height="120" rx="16" class="c"/><text x="480" y="124" text-anchor="middle" class="t">조건 구조화</text>
+  <rect x="360" y="230" width="240" height="120" rx="16" class="c"/><text x="480" y="304" text-anchor="middle" class="t">해당 판정</text>
+  <rect x="40" y="230" width="240" height="120" rx="16" class="b"/><text x="160" y="304" text-anchor="middle" class="t">신청서</text>
+  <path d="M280 110 H356" class="l"/><path d="M480 170 V226" class="l"/><path d="M360 290 H284" class="l"/>
+</svg>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectDetailView } from "@/components/portfolio/project-detail";
-import { profile, projects } from "@/content";
+import { moreProjects, profile, projects } from "@/content";
 
 export const dynamicParams = false;
 
@@ -80,6 +80,20 @@ export default async function ProjectPage({
             </li>
           ))}
         </ul>
+        {moreProjects.length > 0 && (
+          <Link
+            href="/projects/all"
+            className="group mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-dim transition-colors hover:text-fg"
+          >
+            그 밖의 프로젝트 {moreProjects.length}개
+            <span
+              aria-hidden
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
+            >
+              →
+            </span>
+          </Link>
+        )}
       </nav>
     </main>
   );
