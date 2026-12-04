@@ -951,7 +951,7 @@ export const awards: Award[] = [
     issuer: "Upstage",
     logo: "/logos/upstage.png",
     prize: "대상",
-    description: "교직원의 서류 점검을 자동화하는 워크플로우 UpCheck",
+    description: "교직원 서류 점검 자동화 워크플로우 UpCheck",
   },
   {
     date: "2026.12",
@@ -991,7 +991,7 @@ export const awards: Award[] = [
     issuer: "영남대학교",
     logo: "/logos/yu.png",
     prize: "최우수상",
-    description: "관광 웹 서비스 개발",
+    description: "관광 웹 서비스 in경산",
   },
 ];
 
