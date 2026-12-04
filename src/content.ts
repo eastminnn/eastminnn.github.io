@@ -137,7 +137,7 @@ export type Writing = {
 
 export const profile = {
   name: "Kim Dong Min",
-  role: "Backend Engineer · AX",
+  role: "Backend Engineer",
   tagline: "*실제 사람들*이 쓰는 서버를 만들고, 그 위에 {AI}를 얹습니다.",
   email: "oh1334000@gmail.com",
   github: "eastminnn",
