@@ -10,7 +10,7 @@ import {
 
 export function ExperienceSection() {
   return (
-    <PortfolioSection id="experience" index={2}>
+    <PortfolioSection id="experience" index={3}>
       <ol className={listClass}>
         {experience.map((item) => (
           <li key={`${item.period}-${item.company}`} className={itemClass}>

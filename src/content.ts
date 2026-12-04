@@ -91,6 +91,17 @@ export type Project = {
   detail?: ProjectDetail;
 };
 
+// 상세 페이지 없이 한 줄씩 보여 주는 프로젝트
+export type MoreProject = {
+  title: string;
+  period: string;
+  // 팀 규모나 수상처럼 이름 옆에 붙는 짧은 정보
+  meta?: string;
+  description: string;
+  tags: string[];
+  link?: Link;
+};
+
 export type Education = {
   period: string;
   school: string;
@@ -867,6 +878,46 @@ export const projects: Project[] = [
       ],
       troubleshooting: [],
     },
+  },
+];
+
+export const moreProjects: MoreProject[] = [
+  {
+    title: "fraud-detection",
+    period: "2026.09",
+    meta: "1인",
+    description:
+      "로그인 실패를 Redis로 실시간 집계해 브루트포스 공격 계정을 차단합니다. 집계와 차단 판정을 Lua 스크립트 하나로 묶어, 동시 요청 20건에도 차단은 한 번만 실행됩니다.",
+    tags: ["Spring Boot", "Redis", "PostgreSQL", "k6"],
+    link: {
+      label: "GitHub",
+      href: "https://github.com/eastminnn/fraud-detection",
+    },
+  },
+  {
+    title: "낙찰",
+    period: "2026.10",
+    meta: "1인",
+    description:
+      "2~4명이 한 방에 모여 실시간으로 입찰하는 3D 인형 경매 게임입니다. 입찰과 라운드 진행을 WebSocket으로 주고받습니다.",
+    tags: ["Spring Boot", "WebSocket", "React Three Fiber"],
+    link: { label: "GitHub", href: "https://github.com/eastminnn/nackchal" },
+  },
+  {
+    title: "땅땅땅",
+    period: "2026.11",
+    meta: "4인 팀 · 창업 해커톤 장려상",
+    description:
+      "살지 말지 고민을 올리면 AI 검사와 변호사가 다투고 AI 판사가 판결하는 앱입니다. AI 재판 엔진을 맡았습니다.",
+    tags: ["Next.js", "Supabase", "Claude"],
+  },
+  {
+    title: "공지비서",
+    period: "2026.10",
+    meta: "1인",
+    description:
+      "학교 게시판 7곳의 공지를 모아 LLM으로 자격 조건을 구조화하고, 학생 프로필과 대조해 해당하는 공지만 골라 주는 AI 에이전트입니다. 숫자와 날짜 비교는 코드가 하고 의미 판단만 모델에 맡겼으며, 신청서(HWPX) 초안까지 만듭니다.",
+    tags: ["Python", "FastAPI", "OpenAI", "React"],
   },
 ];
 

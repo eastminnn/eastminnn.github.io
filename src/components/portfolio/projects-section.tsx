@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { projects } from "@/content";
+import { moreProjects, projects } from "@/content";
 import { Arrow, PortfolioSection, Tags } from "./shared";
 
 export function ProjectsSection() {
@@ -86,6 +86,26 @@ export function ProjectsSection() {
           </li>
         ))}
       </ul>
+
+      {moreProjects.length > 0 && (
+        <Link
+          href="/projects/all"
+          className="group mt-6 flex items-center justify-between rounded-xl border border-line px-5 py-4 transition-colors hover:border-faint/60"
+        >
+          <span>
+            <span className="font-semibold text-fg">그 밖의 프로젝트</span>
+            <span className="ml-2 text-[13px] text-faint">
+              {moreProjects.map((project) => project.title).join(" · ")}
+            </span>
+          </span>
+          <span
+            aria-hidden
+            className="ml-3 shrink-0 text-fg transition-transform duration-200 group-hover:translate-x-0.5"
+          >
+            →
+          </span>
+        </Link>
+      )}
     </PortfolioSection>
   );
 }

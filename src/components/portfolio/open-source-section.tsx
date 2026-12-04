@@ -26,7 +26,7 @@ export function OpenSourceSection() {
   if (openSource.length === 0) return null;
 
   return (
-    <PortfolioSection id="open-source" index={3}>
+    <PortfolioSection id="open-source" index={2}>
       <ul className={listClass}>
         {openSource.map((item) => (
           <li key={item.href} className={itemClass}>

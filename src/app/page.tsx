@@ -25,8 +25,8 @@ export default async function Home() {
           <main className="pt-24 text-dim lg:w-[52%] lg:py-24">
             <IntroSection />
             <ProjectsSection />
-            <ExperienceSection />
             <OpenSourceSection />
+            <ExperienceSection />
             <WritingSection />
             <EducationSection />
 
