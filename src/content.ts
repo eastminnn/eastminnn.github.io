@@ -1007,6 +1007,21 @@ export const certifications: Certification[] = [
 
 export const openSource: OpenSource[] = [
   {
+    date: "2026.12",
+    owner: "langchain4j",
+    repo: "langchain4j",
+    stars: "1.3만",
+    pr: 6769,
+    prTitle:
+      "feat(typesafe): expose the request ID in the decision response metadata",
+    href: "https://github.com/langchain4j/langchain4j/pull/6769",
+    diff: { additions: 235, deletions: 6 },
+    description:
+      "TypeSafe 판정 API는 응답마다 요청 ID를 헤더로 내려 줍니다. 판정이 왜 그렇게 나왔는지 문의하거나 실패 원인을 찾을 때 필요한 값인데, LangChain4j의 TypeSafe 모듈은 응답 본문만 읽어서 이 ID를 꺼낼 방법이 없었습니다.\n\n새 방식을 만들지 않고, OpenAI와 Gemini 모듈이 이미 쓰는 제공자별 메타데이터 구조를 그대로 따랐습니다. 동기와 비동기 호출 모두에서 요청 ID와 원본 HTTP 응답을 꺼낼 수 있게 했고, 헤더를 보내지 않는 서버에서는 null이 나오게 했습니다. 이슈를 먼저 올리고 테스트와 문서를 함께 보냈으며, 메인테이너 검토 후 병합되었습니다.",
+    metrics: [],
+    tags: ["Java", "LLM", "HTTP"],
+  },
+  {
     date: "2026.10",
     owner: "ai-job-search-dev",
     repo: "ai-job-search",

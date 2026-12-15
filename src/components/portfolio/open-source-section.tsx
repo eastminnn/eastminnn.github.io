@@ -69,27 +69,29 @@ export function OpenSourceSection() {
                 {item.description}
               </p>
 
-              <dl className="mt-3 flex flex-wrap gap-2">
-                {item.metrics.map((metric) => (
-                  <div
-                    key={metric.label}
-                    className="flex items-baseline gap-2 rounded-lg border border-line px-3 py-2"
-                  >
-                    <dt className="text-[12px] text-faint">{metric.label}</dt>
-                    <dd className="flex items-baseline gap-1.5">
-                      <span className="text-[13px] text-faint line-through decoration-1">
-                        {metric.before}
-                      </span>
-                      <span aria-hidden className="text-[12px] text-faint">
-                        →
-                      </span>
-                      <span className="text-[15px] font-bold text-fg">
-                        {metric.after}
-                      </span>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              {item.metrics.length > 0 && (
+                <dl className="mt-3 flex flex-wrap gap-2">
+                  {item.metrics.map((metric) => (
+                    <div
+                      key={metric.label}
+                      className="flex items-baseline gap-2 rounded-lg border border-line px-3 py-2"
+                    >
+                      <dt className="text-[12px] text-faint">{metric.label}</dt>
+                      <dd className="flex items-baseline gap-1.5">
+                        <span className="text-[13px] text-faint line-through decoration-1">
+                          {metric.before}
+                        </span>
+                        <span aria-hidden className="text-[12px] text-faint">
+                          →
+                        </span>
+                        <span className="text-[15px] font-bold text-fg">
+                          {metric.after}
+                        </span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
 
               {item.post && (
                 <a
